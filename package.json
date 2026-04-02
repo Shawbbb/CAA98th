@@ -1,0 +1,9 @@
+{
+  "name": "gome-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invitation site with JSON-backed name submission",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

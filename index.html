@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>中国美术学院建校98周年系列学术活动邀请函</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-red: #8b0000;
+            --gold-accent: #E7C58F; 
+            --card-radius: 32px; /* 调大圆角以适应大卡片 */
+            --input-radius: 16px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            background-image: url('./assets/BG2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        @media (max-width: 767px) {
+            body {
+                background-image: url('./assets/BG1.png');
+            }
+        }
+
+        .content-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            z-index: 10;
+            flex-shrink: 0;
+            margin-top: 2vh;
+        }
+
+        @media (min-width: 768px) {
+            .header { 
+                padding: 0 12%; 
+                margin-top: 4vh; 
+            }
+        }
+
+        .header-logo-left {
+            order: 1;
+        }
+
+        .header-title-right {
+            order: 2;
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.3;
+            letter-spacing: 0.1em;
+            border-right: 2px solid var(--gold-accent);
+            padding-right: 12px;
+            color: var(--gold-accent);
+        }
+
+        @media (min-width: 768px) {
+            .header-title-right { 
+                font-size: 1.6rem; 
+                border-right-width: 3px; 
+                padding-right: 15px; 
+            }
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: 2vh 1.5rem;
+            opacity: 0.5;
+            flex-shrink: 0;
+        }
+
+        /* --- 放大后的中央卡片 --- */
+        .main-card {
+            background: linear-gradient(135deg, #f3d9aa 0%, #E7C58F 50%, #d4ae71 100%);
+            border-radius: var(--card-radius);
+            padding: 4rem 2rem; /* 增加内边距 */
+            margin: 1rem 1.5rem;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255,255,255,0.4);
+            text-align: center;
+            color: var(--primary-red);
+            position: relative;
+            z-index: 5;
+            /* 网页端放大：max-width 设为 1100px 以接近顶部间距 */
+            max-width: 800px; 
+            width: calc(100% - 3rem);
+            animation: fadeIn 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* 文字放大设置 */
+        .main-card h1 {
+            font-size: clamp(1.8rem, 6vw, 3.2rem); /* 显著放大 */
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+            letter-spacing: 0.05em;
+        }
+
+        .main-card h2 {
+            font-size: clamp(1.2rem, 4vw, 2rem); /* 显著放大 */
+            font-weight: 500;
+            margin-bottom: 4rem;
+            color: var(--primary-red);
+            opacity: 0.85;
+            letter-spacing: 0.2em;
+        }
+
+        /* 输入框放大 */
+        .styled-input {
+            width: 100%;
+            max-width: 500px; /* 输入框加宽 */
+            border: 2px solid rgba(139, 0, 0, 0.2);
+            padding: 18px 30px;
+            font-size: 1.4rem; /* 字体变大 */
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            border-radius: var(--input-radius);
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+        .styled-input::placeholder {
+            color: #999999;
+            font-weight: 400;
+            font-size: 1.2rem;
+        }
+
+        /* 按钮放大 */
+        .submit-btn {
+            background-color: var(--primary-red);
+            color: #E7C58F;
+            padding: 18px 100px;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.6em;
+            text-indent: 0.6em;
+            border-radius: var(--input-radius);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .submit-btn:hover {
+            background-color: #a00000;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 移动端特殊适配：拉长高度 */
+        @media (max-width: 767px) {
+            .main-card {
+                padding: 6rem 1.5rem; /* 垂直方向拉长 */
+                min-height: 40vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="content-container">
+        <!-- 顶部 -->
+        <header class="header">
+            <div class="header-logo-left">
+                <img src="./assets/logo1.png" alt="Logo 1" class="h-[80px] md:h-[110px] object-contain opacity-100">
+            </div>
+
+            <div class="header-title-right">
+                中国美术学院<br>
+                建校98周年<br>
+                系列学术活动
+            </div>
+        </header>
+
+        <!-- 金色分割线 -->
+        <div class="gold-divider"></div>
+
+        <!-- 主体内容 -->
+        <main class="flex-grow flex items-center justify-center">
+            <div class="main-card">
+                <div id="card-inner" class="transition-opacity duration-500 ease-in-out opacity-100">
+                    <h1>中国美术学院建校98周年</h1>
+                    <h2>系列学术活动邀请函</h2>
+                    
+                    <div class="mt-4 flex flex-col items-center">
+                        <label class="text-lg md:text-xl text-red-900/60 mb-8 tracking-[0.3em] font-medium" for="name">
+                            请输入姓名
+                        </label>
+                        <input type="text" id="name" class="styled-input" placeholder="请在此输入" autocomplete="off">
+                    </div>
+
+                    <button id="submit-btn" class="submit-btn" onclick="handleSubmit()">
+                        提交
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <div class="flex flex-col items-center">
+                <img src="./assets/logo2.png" alt="Logo 2" class="h-[65px] md:h-[85px] object-contain opacity-100">
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function handleSubmit() {
+            const nameInput = document.getElementById('name');
+            const submitButton = document.getElementById('submit-btn');
+            const name = nameInput.value.trim();
+
+            if (!name.trim()) {
+                showToast('请输入姓名');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.style.opacity = '0.7';
+            submitButton.textContent = '提交中';
+
+            try {
+                const response = await fetch('/api/invitations', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || '提交失败');
+                }
+
+                renderInvitation(escapeHtml(name));
+            } catch (error) {
+                showToast(error.message || '提交失败，请稍后重试');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.style.opacity = '1';
+                submitButton.textContent = '提交';
+            }
+        }
+
+        function renderInvitation(name) {
+            
+            const cardInner = document.getElementById('card-inner');
+            cardInner.style.opacity = '0';
+            
+            setTimeout(() => {
+                cardInner.innerHTML = `
+                    <h1 class="!mb-6">中国美术学院建校98周年</h1>
+                    <h2 class="!mb-12 opacity-70">系列学术活动</h2>
+                    
+                    <div class="py-16 relative">
+                        <div class="absolute top-0 left-[10%] right-[10%] h-[2px] bg-red-900 opacity-20"></div>
+                        
+                        <p class="text-xl md:text-2xl text-red-900/60 tracking-[0.6em] mb-8">尊敬的</p>
+                        <p class="text-5xl md:text-7xl font-black tracking-[0.2em] mb-10 drop-shadow-sm">${name}</p>
+                        <p class="text-2xl md:text-4xl tracking-[0.5em] indent-[0.5em] font-bold">诚邀您莅临指导</p>
+
+                        <div class="absolute bottom-0 left-[10%] right-[10%] h-[2px] bg-red-900 opacity-20"></div>
+                    </div>
+
+                    <div class="mt-12 text-sm md:text-lg text-red-900/40 tracking-[0.4em] font-medium">
+                        期待与您共襄学术盛举
+                    </div>
+                `;
+                cardInner.style.opacity = '1';
+                
+                setTimeout(() => {
+                    showToast('正在为您生成专属邀请海报...');
+                }, 1500);
+            }, 500);
+        }
+
+        function showToast(text) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(139,0,0,0.9);
+                color: #E7C58F;
+                padding: 12px 30px;
+                border-radius: 50px;
+                z-index: 1000;
+                font-size: 1rem;
+                font-weight: 500;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            `;
+            toast.innerText = text;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+    </script>
+</body>
+</html>
